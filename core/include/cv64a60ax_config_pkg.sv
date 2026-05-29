@@ -70,7 +70,7 @@ localparam config_pkg::cva6_user_cfg_t cva6_cfg = '{
    XF8: bit'(0),
    RVA: bit'(1),
    RVB: bit'(1),
-   ZKN: bit'(0),
+   ZKN: bit'(0), //AP: 1 in CF's config
    RVV: bit'(0),
    RVC: bit'(1),
    RVH: bit'(0),
@@ -81,6 +81,7 @@ localparam config_pkg::cva6_user_cfg_t cva6_cfg = '{
    CvxifEn: bit'(1),
    CoproType: config_pkg::COPRO_EXAMPLE,
    RVZiCond: bit'(1),
+   RVZiCbom: bit'(1), // AP: added
    RVZicntr: bit'(1),
    RVZihpm: bit'(1),
    NrScoreboardEntries: unsigned'(8),
@@ -92,9 +93,9 @@ localparam config_pkg::cva6_user_cfg_t cva6_cfg = '{
    HaltAddress: 64'h800,
    ExceptionAddress: 64'h808,
    RASDepth: unsigned'(2),
-   BTBEntries: unsigned'(16),
+   BTBEntries: unsigned'(16), //AP: 32 in CF's config
    BPType: config_pkg::BHT,
-   BHTEntries: unsigned'(64),
+   BHTEntries: unsigned'(64), //AP: 128 in CF's config
    BHTHist: unsigned'(3),
    DmBaseAddress: 64'h300_0000,
    TvalEn: bit'(1),
@@ -116,7 +117,7 @@ localparam config_pkg::cva6_user_cfg_t cva6_cfg = '{
    CachedRegionLength: 1024'({64'h2_0000_0000, 64'h1_0000}),
    MaxOutstandingStores: unsigned'(7),
    DebugEn: bit'(1),
-   SDTRIG: bit'(0),
+   SDTRIG: bit'(1), // AP add ADtrig  
    Mcontrol6: bit'(0),
    Icount: bit'(0),
    Etrigger: bit'(0),
@@ -141,7 +142,7 @@ localparam config_pkg::cva6_user_cfg_t cva6_cfg = '{
    UseSharedTlb: bit'(0),
    SvnapotEn: bit'(0),
    SharedTlbDepth: int'(64),
-   NrLoadPipeRegs: int'(0),
+   NrLoadPipeRegs: int'(0), // 1 in CF's config
    NrStorePipeRegs: int'(0),
    DcacheIdWidth: int'(3)
 };
