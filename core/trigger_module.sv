@@ -161,6 +161,13 @@ module trigger_module
 
     // Triggers Match Logic
     if (CVA6Cfg.SDTRIG) begin
+      mcontrol6_debug_d    = mcontrol6_debug_q;
+      e_matched_d          =  e_matched_q;
+      mret_reg_d           =  mret_reg_q;
+      break_from_trigger_d =  break_from_trigger_q;
+      in_trap_handler_d    =  in_trap_handler_q;
+      debug_from_trigger_d =  debug_from_trigger_q;
+      tselect_d            = tselect_q;
       for (int i = 0; i < N_Triggers; i++) begin
         priv_match[i] = 1'b0;
         matched       = 1'b0;
